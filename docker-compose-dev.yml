@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  mariadb:
+    image: lscr.io/linuxserver/mariadb:latest
+    container_name: mariadb-dev
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Sao_Paulo
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=projectdb
+      - MYSQL_USER=dev
+      - MYSQL_PASSWORD=dev123
+    volumes:
+      - mariadb-data:/config
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+
+volumes:
+  mariadb-data:
