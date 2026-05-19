@@ -1,22 +1,24 @@
 version: "3.8"
 
 services:
-  mariadb:
-    image: lscr.io/linuxserver/mariadb:latest
-    container_name: mariadb-dev
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=America/Sao_Paulo
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_DATABASE=projectdb
-      - MYSQL_USER=dev
-      - MYSQL_PASSWORD=dev123
-    volumes:
-      - mariadb-data:/config
-    ports:
-      - "3306:3306"
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
     restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: my_test_api
+      POSTGRES_DB: test_api
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d test_api"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
-  mariadb-data:
+  postgres_data:
+    driver: local

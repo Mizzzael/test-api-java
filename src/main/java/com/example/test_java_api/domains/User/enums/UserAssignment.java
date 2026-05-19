@@ -1,6 +1,6 @@
-package com.example.test_java_api.domains.Member.enums;
+package com.example.test_java_api.domains.User.enums;
 
-public enum MemberAssignment {
+public enum UserAssignment {
 
     EMPLOYEE(0, "Funcionário"),
     MANAGER(1, "Gerente");
@@ -8,7 +8,7 @@ public enum MemberAssignment {
     private final int code;
     private final String description;
 
-    MemberAssignment(int code, String description) {
+    UserAssignment(int code, String description) {
         this.code = code;
         this.description = description;
     }
@@ -21,8 +21,8 @@ public enum MemberAssignment {
         return description;
     }
 
-    public static MemberAssignment fromCode(int code) {
-        for (MemberAssignment assignment : values()) {
+    public static UserAssignment fromCode(int code) {
+        for (UserAssignment assignment : values()) {
             if (assignment.code == code) {
                 return assignment;
             }

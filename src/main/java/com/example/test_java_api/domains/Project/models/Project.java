@@ -1,10 +1,10 @@
-package com.example.test_java_api.domains.Project.model;
-import com.example.test_java_api.domains.Member.model.Member;
+package com.example.test_java_api.domains.Project.models;
+import com.example.test_java_api.domains.User.models.User;
+import com.example.test_java_api.domains.Project.enums.ProjectRisk;
 import com.example.test_java_api.domains.Project.enums.ProjectStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -51,12 +51,17 @@ public class Project {
     @NotNull(message = "Manager is required")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "manager_id", nullable = false)
-    private Member manager;
+    private User manager;
 
     @NotNull(message = "Status is required")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private ProjectStatus status;
+
+    @NotNull(message = "Risk is required")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private ProjectRisk risk;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -64,7 +69,7 @@ public class Project {
             joinColumns = @JoinColumn(name = "project_id"),
             inverseJoinColumns = @JoinColumn(name = "member_id")
     )
-    private List<Member> members = new ArrayList<>();
+    private List<User> users = new ArrayList<>();
 
     @Column(nullable = false)
     private LocalDate createdAt;
