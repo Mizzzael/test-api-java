@@ -21,6 +21,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByNameAndActive(String name, Boolean active);
 
+    Optional<User> findByIdAndActive(long id, boolean active);
+
     // Buscar por assignment (EMPLOYEE / MANAGER)
     List<User> findByAssignment(UserAssignment assignment);
 
