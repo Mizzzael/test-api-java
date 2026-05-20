@@ -5,6 +5,7 @@ import com.example.test_java_api.domains.Project.enums.ProjectStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -69,7 +70,8 @@ public class Project {
             joinColumns = @JoinColumn(name = "project_id"),
             inverseJoinColumns = @JoinColumn(name = "member_id")
     )
-    private List<User> users = new ArrayList<>();
+    @SQLRestriction("active = true")
+    private List<User> members = new ArrayList<>();
 
     @Column(nullable = false)
     private LocalDate createdAt;
