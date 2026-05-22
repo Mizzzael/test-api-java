@@ -1,6 +1,7 @@
 package com.example.test_java_api.domains.Project.DTOs;
 
 import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -8,6 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Data
+@AllArgsConstructor
 public class NewProject {
 
     @NotBlank(message = "Name is required")

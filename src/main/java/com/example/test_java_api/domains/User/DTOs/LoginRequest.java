@@ -11,5 +11,5 @@ public class LoginRequest {
     private String username;
 
     @NotBlank(message = "Username is required")
-    private String Password;
+    private String password;
 }

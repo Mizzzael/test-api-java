@@ -1,8 +1,11 @@
 package com.example.test_java_api.domains.User.DTOs;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 public class NewMember {
@@ -18,7 +21,6 @@ public class NewMember {
     @Size(min = 12, max = 100)
     private String password;
 
-    @NotBlank(message = "Assigment is required")
-    @Size(max = 1)
+    @NotNull(message = "Assigment is required")
     private Integer assigment;
 }

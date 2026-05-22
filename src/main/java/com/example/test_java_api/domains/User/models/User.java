@@ -46,12 +46,12 @@ public class User implements UserDetails {
     private Boolean active;
 
     @NotNull(message = "Total Projects In is required")
-    @Min(value = 0, message = "Status must be >= 0")
-    @Max(value = 3, message = "Status must be <= 3")
     @Column(nullable = false)
     private Integer totalProjectsIn;
 
+    @ToString.Exclude
     @ManyToMany(mappedBy = "members", fetch = FetchType.LAZY)
+    @Builder.Default
     private List<Project> projects = new ArrayList<>();
 
     @Column(nullable = false)

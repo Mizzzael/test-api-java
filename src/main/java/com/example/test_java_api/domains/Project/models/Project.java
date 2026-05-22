@@ -19,7 +19,6 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 public class Project {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,6 +31,10 @@ public class Project {
     @NotNull(message = "Start date is required")
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
+
+    @NotNull(message = "Active is required")
+    @Column(name = "active", nullable = false)
+    private Boolean active;
 
     @Column(name = "expected_end_date")
     private LocalDate expectedEndDate;
@@ -71,6 +74,7 @@ public class Project {
             inverseJoinColumns = @JoinColumn(name = "member_id")
     )
     @SQLRestriction("active = true")
+    @Builder.Default
     private List<User> members = new ArrayList<>();
 
     @Column(nullable = false)
